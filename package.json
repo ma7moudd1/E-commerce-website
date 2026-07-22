@@ -1,0 +1,26 @@
+{
+  "name": "e-commerce-website",
+  "version": "1.0.0",
+  "description": "E-Commerce API with Express and MongoDB",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js",
+    "seed": "node seed.js",
+    "test": "echo \"No tests configured yet\""
+  },
+  "keywords": [
+    "ecommerce",
+    "express",
+    "mongodb",
+    "api"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "mongoose": "^9.8.0"
+  }
+}
