@@ -1,10 +1,11 @@
 require('dotenv').config();
 const mongoose = require('mongoose');
 const Product = require('./models/Product');
+const ConnectDB = require('./db/connection');
 
 const seedProducts = async () => {
   try {
-    await mongoose.connect(process.env.MONGODB_URI);
+    await ConnectDB();
 
     await Product.deleteMany({});
 

@@ -7,6 +7,12 @@ The eCommerce API is a backend service built with Node.js and Express to manage 
 - As a shopper, I can view products.
 - As a shopper, I can create a cart and add items to it.
 - As an admin, I can add or edit products.
+- As a shopper, I can remove an item from my cart.
+
+## Role Access
+- Use the `x-role` header with `shopper` or `admin` to control access.
+- Product create/update/delete endpoints require the `admin` role.
+- Cart endpoints require the `shopper` or `admin` role.
 
 ## Project Structure
 - routes/
@@ -22,7 +28,7 @@ The eCommerce API is a backend service built with Node.js and Express to manage 
    ```bash
    npm install
    ```
-2. Create a `.env` file using `.env.example`.
+2. Create a `.env` file.
 3. Start the server:
    ```bash
    npm start

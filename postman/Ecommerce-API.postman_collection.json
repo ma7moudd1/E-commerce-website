@@ -138,6 +138,25 @@
           "path": ["carts", ":id", "items"]
         }
       }
+    },
+    {
+      "name": "Remove Item from Cart",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "x-role",
+            "value": "shopper"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/carts/:id/items/:itemId",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["carts", ":id", "items", ":itemId"]
+        }
+      }
     }
   ]
 }

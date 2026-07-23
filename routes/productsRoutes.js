@@ -6,13 +6,14 @@ const {
   updateProduct,
   deleteProduct,
 } = require('../controllers/productsController');
+const authorizeRole = require('../middleware/roleAuth');
 
 const router = express.Router();
 
 router.get('/', getAllProducts);
 router.get('/:id', getProductById);
-router.post('/', createProduct);
-router.put('/:id', updateProduct);
-router.delete('/:id', deleteProduct);
+router.post('/', authorizeRole(['admin']), createProduct);
+router.put('/:id', authorizeRole(['admin']), updateProduct);
+router.delete('/:id', authorizeRole(['admin']), deleteProduct);
 
 module.exports = router;

@@ -28,8 +28,32 @@ const addItemToCartService = async (id, data) => {
   return cart;
 };
 
+const removeItemFromCartService = async (cartId, itemId) => {
+  const cart = await Cart.findById(cartId);
+
+  if (!cart) {
+    const error = new Error('Cart not found');
+    error.statusCode = 404;
+    throw error;
+  }
+
+  const itemExists = cart.items.some((item) => item._id.toString() === itemId);
+
+  if (!itemExists) {
+    const error = new Error('Cart item not found');
+    error.statusCode = 404;
+    throw error;
+  }
+
+  cart.items = cart.items.filter((item) => item._id.toString() !== itemId);
+  await cart.save();
+
+  return cart;
+};
+
 module.exports = {
   createCartService,
   getCartService,
   addItemToCartService,
+  removeItemFromCartService,
 };
